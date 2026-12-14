@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aurora Blizzard Kamehameha & Hyperdrive Ghost Grid (Aurora Super Saiyan 1–59)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --neon-primary: #00f7ff;
+    --neon-secondary: #ff00d4;
+    --neon-accent: #7cff00;
+    --box-size: 74px;
+    --grid-gap: 10px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #03040a;
+    position: relative;
+    font-family: 'Inter', Arial, sans-serif;
+    color: #ffffff;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* 5-SECOND SLOW TRANSITION GLOW NEON HUE & SATURATION SHIFT */
+  .slow-hue-shift {
+    animation: slowHueSaturation5s 5s ease-in-out infinite alternate;
+  }
+
+  @keyframes slowHueSaturation5s {
+    0% {
+      filter: hue-rotate(0deg) saturate(1.25) brightness(1.03);
+    }
+    50% {
+      filter: hue-rotate(180deg) saturate(1.75) brightness(1.12);
+    }
+    100% {
+      filter: hue-rotate(360deg) saturate(1.35) brightness(1.05);
+    }
+  }
+
+  /* BACKGROUND SLIDESHOW WITH GRACEFUL FALLBACK */
+  .background-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 0.6s ease, filter 5s ease-in-out;
+    z-index: 1;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  /* GRADIENT & RAINBOW PRISM OVERLAY */
+  .gradient-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(0, 255, 213, 0.18), transparent 45%),
+      radial-gradient(circle at 80% 30%, rgba(255, 0, 170, 0.18), transparent 45%),
+      linear-gradient(125deg, rgba(255, 0, 90, 0.14), rgba(0, 230, 255, 0.14), rgba(140, 0, 255, 0.16));
+    animation: prismDrift 5s ease-in-out infinite alternate;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  @keyframes prismDrift {
+    0% {
+      filter: hue-rotate(0deg) saturate(1.2);
+      transform: scale(1);
+    }
+    50% {
+      filter: hue-rotate(180deg) saturate(1.7);
+      transform: scale(1.02);
+    }
+    100% {
+      filter: hue-rotate(360deg) saturate(1.3);
+      transform: scale(1);
+    }
+  }
+
+  /* FULL-SCREEN HTML5 CANVAS VISUAL ENGINE */
+  #fxCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* OUTER NEON BORDER WITH 5s SLOW TRANSITION */
+  .neon-frame-border {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 8px solid transparent;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(90deg, #ff006e, #00f5d4, #fee440, #8338ec, #3a86ff);
+    z-index: 4;
+    pointer-events: none;
+    box-shadow: inset 0 0 35px rgba(0, 245, 212, 0.35), 0 0 25px rgba(255, 0, 110, 0.35);
+    transition: border-color 5s ease-in-out, box-shadow 5s ease-in-out;
+  }
+
+  /* CENTERED 59-BOX FLEXBOX GRID (EXACT 10 COLUMNS SO 51-59 ALIGN DIRECTLY UNDER 41-49) */
+  .grid-container {
+    position: relative;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    align-content: center;
+    min-height: 100vh;
+    gap: var(--grid-gap);
+    z-index: 10;
+    /* Exact 10 boxes width + 9 gaps + horizontal padding (14px * 2) */
+    width: calc((var(--box-size) * 10) + (var(--grid-gap) * 9) + 28px);
+    max-width: 96vw;
+    padding: 28px 14px 68px 14px;
+  }
+
+  @media (max-width: 920px) {
+    :root {
+      --box-size: 64px;
+      --grid-gap: 8px;
+    }
+    .grid-container {
+      width: calc((var(--box-size) * 10) + (var(--grid-gap) * 9) + 20px);
+      padding: 24px 10px 76px 10px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    :root {
+      --box-size: 56px;
+      --grid-gap: 7px;
+    }
+    .grid-container {
+      width: calc((var(--box-size) * 10) + (var(--grid-gap) * 9) + 16px);
+      padding: 20px 8px 82px 8px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    :root {
+      --box-size: calc((94vw - (7px * 9) - 16px) / 10);
+      --grid-gap: 7px;
+    }
+    .grid-container {
+      width: 94vw;
+      padding: 18px 8px 82px 8px;
+    }
+  }
+
+  /* INDIVIDUAL NEON FLEXBOXES WITH INSTANT HOVER & CLICK ANIMATION + 5s GLOW */
+  .box {
+    flex: 0 0 var(--box-size);
+    width: var(--box-size);
+    height: var(--box-size);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(10, 14, 30, 0.54);
+    border: 2px solid var(--box-glow, #00f7ff);
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 900;
+    color: #ffffff;
+    text-align: center;
+    position: relative;
+    padding: 4px;
+    transform-origin: center center;
+    transition:
+      transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1),
+      border-color 5s ease-in-out,
+      box-shadow 0.18s ease,
+      color 5s ease-in-out,
+      background 0.18s ease,
+      filter 0.18s ease;
+    box-shadow:
+      inset 0 0 10px rgba(0, 247, 255, 0.25),
+      0 0 14px rgba(0, 247, 255, 0.42),
+      0 0 24px rgba(255, 0, 212, 0.22);
+  }
+
+  /* INSTANT KAMEHAMEHA CHARGE HOVER ANIMATION */
+  .box:hover,
+  .box.is-hovered {
+    transform: translateY(-4px) scale(1.14) rotate(-1.5deg);
+    background: rgba(12, 42, 88, 0.88);
+    border-color: #ffffff;
+    filter: brightness(1.28);
+    box-shadow:
+      inset 0 0 18px rgba(0, 225, 255, 0.85),
+      0 0 22px rgba(0, 225, 255, 0.95),
+      0 0 38px rgba(0, 140, 255, 0.8),
+      0 10px 22px rgba(0, 0, 0, 0.55);
+    animation: instantHoverPulse 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes instantHoverPulse {
+    0% {
+      transform: translateY(-4px) scale(1.12) rotate(-1.5deg);
+    }
+    100% {
+      transform: translateY(-6px) scale(1.17) rotate(1.5deg);
+    }
+  }
+
+  /* INSTANT KAMEHAMEHA BLAST CLICK ANIMATION */
+  .box:active,
+  .box.is-clicked {
+    transform: scale(0.88) rotate(2deg);
+    background: rgba(215, 248, 255, 0.35);
+    filter: brightness(1.55);
+    box-shadow:
+      inset 0 0 26px #ffffff,
+      0 0 34px #00e5ff,
+      0 0 54px #0084ff;
+    animation: instantClickPop 0.36s cubic-bezier(0.2, 1.5, 0.4, 1) forwards;
+  }
+
+  @keyframes instantClickPop {
+    0% {
+      transform: scale(0.85) rotate(-3deg);
+    }
+    55% {
+      transform: scale(1.24) rotate(2deg);
+    }
+    100% {
+      transform: scale(1.08) rotate(0deg);
+    }
+  }
+
+  /* LAST BOX (59) PUSHES REMAINING RIGHT SPACE SO 51-59 SIT DIRECTLY UNDER 41-49 */
+  .box:last-child {
+    margin-right: auto;
+  }
+
+  .box.has-link {
+    border-color: #00ff88;
+    background: rgba(0, 255, 136, 0.14);
+    box-shadow:
+      inset 0 0 12px rgba(0, 255, 136, 0.35),
+      0 0 18px rgba(0, 255, 136, 0.65);
+    color: #a8ffcf;
+  }
+
+  .box.timer-active {
+    border-color: #ffe600;
+    background: rgba(255, 230, 0, 0.12);
+    box-shadow:
+      inset 0 0 10px rgba(255, 230, 0, 0.25),
+      0 0 15px rgba(255, 230, 0, 0.45);
+    color: #fff380;
+  }
+
+  .box.page-full-yellow {
+    border-color: #ffe600;
+    background: rgba(255, 230, 0, 0.2);
+    box-shadow:
+      inset 0 0 14px rgba(255, 230, 0, 0.45),
+      0 0 22px rgba(255, 230, 0, 0.7);
+    color: #fff599;
+  }
+
+  /* FOREVER RAINBOW AFTER CLICKING A SAVED LINK (UNTIL REFRESH) */
+  .box.neon-rainbow-forever {
+    animation: neonRainbowCycle 1.8s linear infinite !important;
+    background: rgba(12, 10, 28, 0.62) !important;
+  }
+
+  .box.neon-rainbow-forever .box-num {
+    animation: neonRainbowTextCycle 1.8s linear infinite !important;
+  }
+
+  @keyframes neonRainbowCycle {
+    0% { border-color: #ff004c; color: #ff004c; box-shadow: inset 0 0 12px #ff004c, 0 0 18px #ff004c; }
+    17% { border-color: #ff7b00; color: #ff7b00; box-shadow: inset 0 0 12px #ff7b00, 0 0 18px #ff7b00; }
+    34% { border-color: #ffe600; color: #ffe600; box-shadow: inset 0 0 12px #ffe600, 0 0 18px #ffe600; }
+    51% { border-color: #00ff66; color: #00ff66; box-shadow: inset 0 0 12px #00ff66, 0 0 18px #00ff66; }
+    68% { border-color: #00f0ff; color: #00f0ff; box-shadow: inset 0 0 12px #00f0ff, 0 0 18px #00f0ff; }
+    85% { border-color: #b700ff; color: #b700ff; box-shadow: inset 0 0 12px #b700ff, 0 0 18px #b700ff; }
+    100% { border-color: #ff004c; color: #ff004c; box-shadow: inset 0 0 12px #ff004c, 0 0 18px #ff004c; }
+  }
+
+  @keyframes neonRainbowTextCycle {
+    0% { color: #ff004c; text-shadow: 0 0 10px #ff004c; }
+    17% { color: #ff7b00; text-shadow: 0 0 10px #ff7b00; }
+    34% { color: #ffe600; text-shadow: 0 0 10px #ffe600; }
+    51% { color: #00ff66; text-shadow: 0 0 10px #00ff66; }
+    68% { color: #00f0ff; text-shadow: 0 0 10px #00f0ff; }
+    85% { color: #b700ff; text-shadow: 0 0 10px #b700ff; }
+    100% { color: #ff004c; text-shadow: 0 0 10px #ff004c; }
+  }
+
+  .box-num {
+    font-size: 14px;
+    font-weight: 900;
+    color: #00f7ff;
+    text-shadow: 0 0 10px rgba(0, 247, 255, 0.8);
+    margin-bottom: 2px;
+    transition: color 5s ease-in-out, text-shadow 5s ease-in-out, transform 0.14s ease;
+  }
+
+  .box:hover .box-num,
+  .box.is-hovered .box-num,
+  .box.is-clicked .box-num {
+    transform: scale(1.22);
+    color: #ffffff;
+    text-shadow: 0 0 14px #00f7ff, 0 0 22px #0088ff;
+  }
+
+  .box.has-link .box-num {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.85);
+  }
+
+  .box.timer-active .box-num,
+  .box.page-full-yellow .box-num {
+    color: #ffe600;
+    text-shadow: 0 0 10px rgba(255, 230, 0, 0.85);
+  }
+
+  /* MODAL & GHOSTING DIALOG STYLES */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    padding: 16px;
+  }
+
+  .modal-content {
+    margin: 12vh auto;
+    padding: 22px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+    text-align: center;
+  }
+
+  .ghost-dialog {
+    background: rgba(14, 10, 32, 0.82);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid #00f7ff;
+    box-shadow:
+      0 0 28px rgba(255, 0, 212, 0.55),
+      inset 0 0 18px rgba(0, 247, 255, 0.35);
+    color: #ffffff;
+    animation: ghostFloat 2.8s ease-in-out infinite alternate;
+    transition: border-color 5s ease-in-out, box-shadow 5s ease-in-out;
+  }
+
+  @keyframes ghostFloat {
+    0% {
+      opacity: 0.84;
+      transform: translateY(-4px) scale(0.99);
+    }
+    100% {
+      opacity: 0.99;
+      transform: translateY(4px) scale(1.01);
+    }
+  }
+
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #00f7ff;
+    line-height: 1;
+    transition: transform 0.14s ease, color 0.14s ease;
+  }
+
+  .close:hover {
+    transform: scale(1.25) rotate(90deg);
+    color: #ff00d4;
+  }
+
+  .link-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    padding: 11px 20px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    font-weight: 900;
+    min-width: 120px;
+    transition: transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+  }
+
+  .link-button:hover {
+    transform: translateY(-2px) scale(1.06);
+    box-shadow: 0 0 18px rgba(124, 58, 237, 0.8);
+  }
+
+  .link-button:active {
+    transform: scale(0.94);
+  }
+
+  .link-button.active-link {
+    background: linear-gradient(135deg, #00ff88, #00e1ff);
+    color: #050814;
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.75);
+  }
+
+  .browse-box {
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 26px rgba(0, 255, 136, 0.65);
+    background: rgba(10, 16, 28, 0.92);
+    color: #ffffff;
+  }
+
+  .ghost-input {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 10px 0 6px 0;
+    border-radius: 10px;
+    border: 2px solid #ff00d4;
+    background: rgba(4, 7, 18, 0.78);
+    color: #00f7ff;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+  }
+
+  .ghost-input:hover,
+  .ghost-input:focus {
+    border-color: #00f7ff;
+    box-shadow: 0 0 16px rgba(0, 247, 255, 0.55);
+    transform: scale(1.01);
+  }
+
+  .ghost-input::placeholder {
+    color: rgba(226, 248, 255, 0.45);
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+
+  .status-empty {
+    background: rgba(255, 0, 85, 0.25);
+    border: 1px solid #ff0055;
+    color: #ff99bb;
+  }
+
+  .status-filled {
+    background: rgba(0, 255, 136, 0.22);
+    border: 1px solid #00ff88;
+    color: #99ffcf;
+  }
+
+  /* VOICE & STATUS HUD */
+  #voiceSubtitle {
+    position: fixed;
+    bottom: 14px;
+    left: 16px;
+    z-index: 30;
+    max-width: min(62vw, 520px);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(8, 12, 24, 0.78);
+    border: 1px solid rgba(255, 0, 212, 0.5);
+    color: #ffd6f9;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+
+  #netIndicator {
+    position: fixed;
+    bottom: 14px;
+    right: 16px;
+    z-index: 30;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+    background: rgba(8, 12, 24, 0.78);
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body class="slow-hue-shift">
+  <!-- BACKGROUND SLIDESHOW LAYER ('1.jpg' to '13.jpg' with fallback) -->
+  <div class="background-layer" id="bgSlideshow"></div>
+  <div class="gradient-overlay"></div>
+
+  <!-- FULL-SCREEN HTML5 CANVAS VISUAL ENGINE: AURORA + BLIZZARD + KAMEHAMEHA + MAGMA + ACID RAIN + HYPERDRIVE + RAINBOW -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- 5-SECOND SLOW TRANSITION NEON BORDER -->
+  <div class="neon-frame-border"></div>
+
+  <!-- CENTERED 59-BOX FLEXBOX GRID CONTAINER (1-50 CENTERED IN 10-COL ROWS, 51-59 LEFT-ALIGNED UNDER 41-49) -->
+  <div class="grid-container" id="grid"></div>
+
+  <!-- LIVE AI VOICE SUBTITLE & NETWORK STATUS -->
+  <div id="voiceSubtitle">AI Voice Mixed Ready • Hover (Charge Hamewave) or Click (Blast Hamewave) any box (Aurora Super Saiyan 1–59)</div>
+  <div id="netIndicator">ONLINE • STAY ACTIVE</div>
+
+  <!-- DIALOG 1: GHOSTING DIALOG BOX (EMPTY OR SAVED LINK + AUTO SAVE + 3s TIMER RESTORE) -->
+  <div id="myModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="boxTitle">
+    <div class="modal-content ghost-dialog">
+      <span class="close" id="closeMyModalBtn" aria-label="Close Dialog">×</span>
+      <div id="boxTitle" style="font-size:14px;color:#00f7ff;font-weight:900;margin-bottom:4px;">FLEXBOX 1</div>
+      <div id="linkStatusBadge" class="status-badge status-empty">WALANG LAMAN NA LINK</div>
+      <p style="margin:6px 0;font-weight:bold;font-size:13px;">CLICK THIS LINK HERE:</p>
+
+      <!-- AUTO-SAVE INPUT WHILE TYPING OR PASTING -->
+      <input
+        type="text"
+        id="ghostLinkInput"
+        class="ghost-input"
+        placeholder="Mag-type/paste ng link (Matic Auto-Save)..."
+        autocomplete="off"
+      />
+      <div id="saveNotice" style="font-size:11px;color:#00ff88;min-height:16px;font-weight:700;"></div>
+
+      <div class="flex flex-wrap justify-center gap-2 mt-1">
+        <button type="button" class="link-button" id="noLinkBtn">No Link</button>
+        <button type="button" class="link-button" style="background:linear-gradient(135deg,#ff0055,#b5179e);min-width:88px;" id="clearLinkBtn">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIALOG 2: BROWSE MAIN PAGE (SHOWN WHEN CLICKING ACTION WITH NO SAVED LINK) -->
+  <div id="browseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="browseTitle">
+    <div class="modal-content browse-box">
+      <span class="close" id="closeBrowseModalBtn" aria-label="Close Browse Dialog">×</span>
+      <p id="browseTitle" style="font-weight:900;font-size:18px;color:#00f7ff;margin-bottom:6px;">BROWSING MAIN PAGE...</p>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">Walang naka-save na link sa box na ito. Babalik ang original link pagkatapos ng 3s timer.</p>
+      <button type="button" class="link-button active-link" id="goMainBtn">GO TO MAIN</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  // =========================================================================
+  // 0. DEFAULT PRE-LOADED LINKS (Aurora Super Saiyan 1 TO Aurora Super Saiyan 59)
+  // =========================================================================
+  const DEFAULT_LINKS = [
+    "https://ragesband1.github.io/November-26-2026-Planet-Shokoy-Invasion---MY-VERSION---Lodi-vs-Werpanot/",
+    "https://ragesband1.github.io/November-26-2026-Alchemy-Hex-Mahiwagang-Laro-ng-Alkemiya/",
+    "https://ragesband1.github.io/November-26-2026-Alchemy-Hex-Game---MY-VERSION---Lodi-s-Alchemy/",
+    "https://ragesband1.github.io/November-26-2026-Isla-ng-Kapayapaan-Interactive-Reflection-Game/",
+    "https://ragesband1.github.io/November-26-2026-MY-OWN-VERSION---Ian-s-Universe-Hub---Alchemy-Shokoy-Thesis-AI/",
+    "https://ragesband1.github.io/November-26-2026-THE-CURSE-IN-SPACESHIP-DOWN-TO-EARTH---Realistic-Game---Chapter-1-to-100/",
+    "https://ragesband1.github.io/November-26-2026-Relationship-Thesis-Hex-Curse-In-Spaceship-Down-To-Earth-2026-GAMES/",
+    "https://ragesband1.github.io/November-26-2026-STAR-CITY-x-THE-CURSE---Ride-All-You-Can---Thanos-Snap-Game/",
+    "https://ragesband1.github.io/November-26-2026-GUARDIANS-OF-THE-GALAXY-x-LODI-vs-WERPANOT---The-Curse-In-Spaceship-Down-To-Earth/",
+    "https://ragesband1.github.io/November-26-2026-Interactive-Survey-Respondents-For-100-Students-Using-AI-In-Illustration-And-Design/",
+    "https://ragesband1.github.io/November-26-2026-Factors-that-Influence-Students-Using-AI-for-Illustration-and-Design---Survey/",
+    "https://ragesband1.github.io/November-26-2026-Survey-Students-Using-AI-For-Illustration-And-Design-100-Respondents-Download/",
+    "https://ragesband1.github.io/November-26-2026-Survey-Only-Me-Delete-Than-100-Respondents-Cheat/",
+    "https://ragesband1.github.io/November-27-2026-100-AI-Classes-Games-Revenue-Matrix-MR-VR-GitHub-Hub/",
+    "https://ragesband1.github.io/November-27-2026-Survey-Student-Use-AI-But-Admin-Only-/",
+    "https://ragesband1.github.io/November-27-2026-Thesis-Slides-Locked-By-Survey-Admins/",
+    "https://ragesband1.github.io/November-28-2026-LPU-Thesis-Defense-VR-Manuscript-Simulator-Ian-Patrick-C.-Batungbacal/",
+    "https://ragesband1.github.io/November-28-2026-AI-in-Illustration-Design-Interactive-Defense-VR-Stage-Pages-1-63-/",
+    "https://curse-in-spaceship-down-to-earth.frozentomato8.chatgpt.site/",
+    "https://ragesband1.github.io/November-28-2026-AI-Gender-Surveys-Done-But-The-Locked-Admin-Removed/",
+    "https://chatgpt.com/library?file_id=libfile_bc54fc7b9714819182ad875b6942ae57",
+    "https://curse-space-bound.base44.app/",
+    "https://cursed-space-saga.base44.app/",
+    "https://ragesband1.github.io/November-28-2026-Curse-In-Spaceship-World-Almost-Real/",
+    "https://ragesband1.github.io/November-28-2026-The-Curse-In-Spaceship-Down-To-Earth-3D-Monopoly-RPG/",
+    "https://ragesband1.github.io/November-28-2026-The-Curse-In-Spaceship-Down-To-Earth-3D-Monopoly-RPG-Fixed-Error/",
+    "https://ragesband1.github.io/November-28-2026-The-Curse-In-Spaceship-Shokoy-Archives-/",
+    "https://ragesband1.github.io/November-28-2026-The-Curse-In-Spaceship-Down-To-Earth-Image-None-Intruder/",
+    "https://ragesband1.github.io/November-28-2026-VR-AI-Thesis-Defense-Ian-Patrick-C.-Batungbacal---Multimedia-Arts/",
+    "https://ragesband1.github.io/November-28-2026-THE-CURSE-IN-SPACESHIP-DOWN-TO-EARTH-Realistic-Movie-Lore-Compilation/",
+    "https://ragesband1.github.io/November-28-2026-The-Curse-In-Spaceship-Down-To-Earth-3D-Anime-Shokoy-Action-RPG/",
+    "https://ragesband1.github.io/November-28-2026-Ephraim-Patrick-Batungbacal-Biodata-Career-Timeline-Conservation-Showcase/",
+    "https://ragesband1.github.io/November-28-2026-VR-Dictionary-Speed-Typing-Quest/",
+    "https://ragesband1.github.io/November-28-2026-200-AI-TEXT-TO-GAME---FREE-vs-PAID---VR/",
+    "https://ragesband1.github.io/November-29-2026-10-Christmas-Party-Games-Doomsday-amp-Goosebumps-Edition-Levels-1-100-/",
+    "https://ragesband1.github.io/November-29-2026-NEXUS-VR-Interactive-Global-Data-Spatial-Hub/",
+    "https://ragesband1.github.io/November-29-2026-Master-Archive-2026-AI-Text-to-Game-Spaceship-Lore-Games-Thesis-VR-Hubs/",
+    "https://ragesband1.github.io/November-29-2026-Master-Archive-2026-AI-Games-Lodi-Thesis-Hub/",
+    "https://ragesband1.github.io/November-29-2026-Christmas-Holiday-Background-Blinks/",
+    "https://ragesband1.github.io/November-29-2026-FLEXBOX-VERSION-4.0-Ghost-Auto-Save-LINK-GITHUB-HISTORIES/",
+    "https://ragesband1.github.io/November-29-2026-Invideo-AI-SHS-Bedtime-Stories-2017-2020-Studio/",
+    "https://ragesband1.github.io/November-29-2026-InVideo-AI-Senior-High-School-Bedtime-Stories-2017-2020-Studio-VR-Reader/",
+    "https://ragesband1.github.io/November-29-2026-Restart-The-New-Upload-Save-DocWord-SHS-Bedtime-Stories-Again-No-Errors/",
+    "https://ragesband1.github.io/November-29-2026-Bedtime-Stories-Interactive-Editor-VR-Stage-Completed-Nicely/",
+    "https://ragesband1.github.io/November-30-2026-Retake-Survey-Gate-Crashed/",
+    "https://ragesband1.github.io/November-30-2026-Survey-Gate-Typo-Crash-Next-Time-Less-Words-To-AI/",
+    "https://ragesband1.github.io/November-30-2026-200-AI-Text-to-Homepage---100-FREE-100-PAID---No-Error-Check/",
+    "https://ragesband1.github.io/November-30-2026-Survey-Gate-No-Autocorrections-Almost-Done-Slides-To-Admin-Password-Lockers/",
+    "https://ragesband1.github.io/November-30-2026-Survey-Gate-Admin-Dropdown-Respondents-Congrats-Success/",
+    "https://ragesband1.github.io/November-30-2026-Survey-Gate-To-Respondents-History-Victory-Successful/",
+    "https://ragesband1.github.io/November-30-2026-2.5-And-2.6-In-Survey-Almost-Done-Need-Time-To-Correct/",
+    "https://ragesband1.github.io/November-30-2026-2.6-Rank-Should-Not-Mistaken-Almost-Done/",
+    "https://ragesband1.github.io/November-30-2026-Survey-2.5-And-2.6-Done-Next-Is-Changing-Answers-Next-Time/",
+    "https://ragesband1.github.io/November-30-2026-200-AI-TEXT-TO-GAME---FREE-vs-PAID---VR-Locked-And-Unlocked-Visit-Proof/",
+    "https://ragesband1.github.io/November-30-2026-200-AI-Text-to-Homepage-Free-Paid-Locked-And-Visit-Proof/",
+    "https://november302026icanchangeanswerssurvey.lovable.app/",
+    "https://ragesband1.github.io/November-30-2026-I-Did-Lovable.Dev-No-Hack-View-Page-Source-And-Inspect-Element-In-Survey/",
+    "https://ragesband1.github.io/November-30-2026-Survey-Gate-And-View-Load-Must-Done-Before-Complete-Respondents-Profile/",
+    "https://survey-vault-timeline.lovable.app/"
+  ];
+
+  // =========================================================================
+  // 1. BACKGROUND SLIDESHOW ('1.jpg' TO '13.jpg' WITH SAFE FALLBACK)
+  // =========================================================================
+  const totalImages = 13;
+  let bgIndex = 1;
+  const bgElement = document.getElementById('bgSlideshow');
+
+  function applyBackgroundImage(imgNum) {
+    const candidateUrl = `${imgNum}.jpg`;
+    const tester = new Image();
+    tester.onload = () => {
+      bgElement.style.opacity = '0';
+      setTimeout(() => {
+        bgElement.style.backgroundImage = `url('${candidateUrl}')`;
+        bgElement.style.opacity = '0.52';
+      }, 300);
+    };
+    tester.onerror = () => {
+      const hueA = (imgNum * 28) % 360;
+      const hueB = (hueA + 120) % 360;
+      bgElement.style.opacity = '0';
+      setTimeout(() => {
+        bgElement.style.backgroundImage = `radial-gradient(circle at 25% 25%, hsla(${hueA}, 95%, 45%, 0.45), transparent 55%), radial-gradient(circle at 75% 70%, hsla(${hueB}, 95%, 45%, 0.45), transparent 55%), linear-gradient(135deg, #070b19, #120926, #051824)`;
+        bgElement.style.opacity = '0.65';
+      }, 300);
+    };
+    tester.src = candidateUrl;
+  }
+
+  applyBackgroundImage(bgIndex);
+  setInterval(() => {
+    bgIndex = (bgIndex % totalImages) + 1;
+    applyBackgroundImage(bgIndex);
+  }, 3000);
+
+  // =========================================================================
+  // 2. MIXED WEB AUDIO API SYNTHESIZED SOUND ENGINE (ALWAYS MIXED & ACTIVE)
+  // =========================================================================
+  const soundEngine = {
+    ctx: null,
+    masterGain: null,
+    ambientGain: null,
+    ambientStarted: false,
+    huePhase: 0,
+    lastHoverTime: 0,
+
+    ensureContext() {
+      try {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          this.ctx = new AudioCtx();
+
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.28;
+          this.masterGain.connect(this.ctx.destination);
+
+          this.ambientGain = this.ctx.createGain();
+          this.ambientGain.gain.value = 0.085;
+          this.ambientGain.connect(this.masterGain);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        if (!this.ambientStarted) {
+          this.startRainbowBackgroundSoundscape();
+        }
+        return this.ctx;
+      } catch (err) {
+        return null;
+      }
+    },
+
+    startRainbowBackgroundSoundscape() {
+      const ctx = this.ctx;
+      if (!ctx || this.ambientStarted) return;
+      this.ambientStarted = true;
+
+      const baseFreqs = [261.63, 329.63, 392.0, 493.88];
+      baseFreqs.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const voiceGain = ctx.createGain();
+
+        osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = freq;
+
+        filter.type = 'lowpass';
+        filter.frequency.value = 720 + idx * 140;
+
+        voiceGain.gain.value = 0.14 / baseFreqs.length;
+
+        osc.connect(filter);
+        filter.connect(voiceGain);
+        voiceGain.connect(this.ambientGain);
+        osc.start();
+      });
+
+      setInterval(() => {
+        if (!this.ctx) return;
+        this.huePhase = (this.huePhase + 1) % 7;
+        const now = this.ctx.currentTime;
+        this.ambientGain.gain.setTargetAtTime(0.085, now, 0.8);
+      }, 5000);
+    },
+
+    playInstantHoverShimmer(boxNum = 1) {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const nowMs = performance.now();
+      if (nowMs - this.lastHoverTime < 65) return;
+      this.lastHoverTime = nowMs;
+
+      try {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const pitch = 380 + ((boxNum * 29) % 420);
+
+        // Kamehameha Hover Charge Hum + Shimmer
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch * 0.75, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 1.45, now + 0.14);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(pitch * 1.5, now);
+        osc2.frequency.exponentialRampToValueAtTime(pitch * 2.1, now + 0.14);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.13, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + 0.16);
+        osc2.stop(now + 0.16);
+      } catch (e) {}
+    },
+
+    playMixedClickBurst() {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+
+        // 1. Blade slash noise sweep
+        const bufferSize = Math.floor(ctx.sampleRate * 0.28);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.42));
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = 4.2;
+        filter.frequency.setValueAtTime(460, now);
+        filter.frequency.exponentialRampToValueAtTime(3200, now + 0.12);
+        filter.frequency.exponentialRampToValueAtTime(520, now + 0.28);
+
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.01, now);
+        nGain.gain.linearRampToValueAtTime(0.35, now + 0.05);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.masterGain);
+        noise.start(now);
+
+        // 2. Kamehameha + Hyperdrive harmonic wave
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const wGain = ctx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(165, now);
+        osc1.frequency.linearRampToValueAtTime(740, now + 0.22);
+        osc1.frequency.exponentialRampToValueAtTime(110, now + 0.72);
+
+        osc2.frequency.setValueAtTime(250, now);
+        osc2.frequency.exponentialRampToValueAtTime(1080, now + 0.25);
+        osc2.frequency.exponentialRampToValueAtTime(160, now + 0.72);
+
+        wGain.gain.setValueAtTime(0.015, now);
+        wGain.gain.linearRampToValueAtTime(0.26, now + 0.2);
+        wGain.gain.exponentialRampToValueAtTime(0.001, now + 0.74);
+
+        osc1.connect(wGain);
+        osc2.connect(wGain);
+        wGain.connect(this.masterGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 0.75);
+        osc2.stop(now + 0.75);
+      } catch (e) {}
+    },
+
+    playLightningStrike(power = 1) {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const sr = ctx.sampleRate;
+
+        const crackLen = Math.floor(sr * 0.3);
+        const crackBuf = ctx.createBuffer(1, crackLen, sr);
+        const cd = crackBuf.getChannelData(0);
+        for (let i = 0; i < crackLen; i++) {
+          cd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / crackLen, 4);
+        }
+        const crack = ctx.createBufferSource();
+        crack.buffer = crackBuf;
+        const crackHP = ctx.createBiquadFilter();
+        crackHP.type = 'highpass';
+        crackHP.frequency.value = 1200;
+        const crackGain = ctx.createGain();
+        crackGain.gain.setValueAtTime(0.0001, now);
+        crackGain.gain.linearRampToValueAtTime(0.55 * power, now + 0.004);
+        crackGain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        crack.connect(crackHP);
+        crackHP.connect(crackGain);
+        crackGain.connect(this.masterGain);
+        crack.start(now);
+
+        const zap = ctx.createOscillator();
+        const zapGain = ctx.createGain();
+        zap.type = 'square';
+        zap.frequency.setValueAtTime(2200, now);
+        zap.frequency.exponentialRampToValueAtTime(260, now + 0.12);
+        zapGain.gain.setValueAtTime(0.0001, now);
+        zapGain.gain.linearRampToValueAtTime(0.09 * power, now + 0.005);
+        zapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        zap.connect(zapGain);
+        zapGain.connect(this.masterGain);
+        zap.start(now);
+        zap.stop(now + 0.15);
+
+        const thLen = Math.floor(sr * 1.8);
+        const thBuf = ctx.createBuffer(1, thLen, sr);
+        const td = thBuf.getChannelData(0);
+        for (let i = 0; i < thLen; i++) {
+          td[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / thLen, 1.5);
+        }
+        const thunder = ctx.createBufferSource();
+        thunder.buffer = thBuf;
+        const thLP = ctx.createBiquadFilter();
+        thLP.type = 'lowpass';
+        thLP.frequency.value = 240;
+        const thGain = ctx.createGain();
+        thGain.gain.setValueAtTime(0.0001, now + 0.05);
+        thGain.gain.linearRampToValueAtTime(0.7 * power, now + 0.09);
+        thGain.gain.exponentialRampToValueAtTime(0.001, now + 1.8);
+        thunder.connect(thLP);
+        thLP.connect(thGain);
+        thGain.connect(this.masterGain);
+        thunder.start(now + 0.05);
+      } catch (e) {}
+    },
+
+    playShockwaveBoom(power = 1) {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        const sr = ctx.sampleRate;
+
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(130, now);
+        sub.frequency.exponentialRampToValueAtTime(30, now + 0.8);
+        subGain.gain.setValueAtTime(0.0001, now);
+        subGain.gain.linearRampToValueAtTime(0.85 * power, now + 0.012);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        sub.connect(subGain);
+        subGain.connect(this.masterGain);
+        sub.start(now);
+        sub.stop(now + 1);
+
+        const bLen = Math.floor(sr * 0.9);
+        const bBuf = ctx.createBuffer(1, bLen, sr);
+        const bd = bBuf.getChannelData(0);
+        for (let i = 0; i < bLen; i++) {
+          bd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bLen, 2);
+        }
+        const blast = ctx.createBufferSource();
+        blast.buffer = bBuf;
+        const bLP = ctx.createBiquadFilter();
+        bLP.type = 'lowpass';
+        bLP.Q.value = 1.5;
+        bLP.frequency.setValueAtTime(2400, now);
+        bLP.frequency.exponentialRampToValueAtTime(150, now + 0.6);
+        const bGain = ctx.createGain();
+        bGain.gain.setValueAtTime(0.0001, now);
+        bGain.gain.linearRampToValueAtTime(0.6 * power, now + 0.01);
+        bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+        blast.connect(bLP);
+        bLP.connect(bGain);
+        bGain.connect(this.masterGain);
+        blast.start(now);
+
+        const ring = ctx.createOscillator();
+        const ringGain = ctx.createGain();
+        ring.type = 'triangle';
+        ring.frequency.setValueAtTime(900, now);
+        ring.frequency.exponentialRampToValueAtTime(120, now + 0.5);
+        ringGain.gain.setValueAtTime(0.0001, now);
+        ringGain.gain.linearRampToValueAtTime(0.12 * power, now + 0.02);
+        ringGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        ring.connect(ringGain);
+        ringGain.connect(this.masterGain);
+        ring.start(now);
+        ring.stop(now + 0.6);
+      } catch (e) {}
+    }
+  };
+
+  // =========================================================================
+  // 3. MIXED WEB SPEECH API AI VOICE ENGINE (ALWAYS ACTIVE ON INTERACTION)
+  // =========================================================================
+  const voiceEngine = {
+    subtitleEl: document.getElementById('voiceSubtitle'),
+    lastSpokenAt: 0,
+
+    speak(text, throttleMs = 0) {
+      if (!this.subtitleEl) return;
+      this.subtitleEl.textContent = `🗣️ AI Voice Mixed: "${text}"`;
+
+      const nowMs = performance.now();
+      if (throttleMs > 0 && nowMs - this.lastSpokenAt < throttleMs) {
+        return;
+      }
+      this.lastSpokenAt = nowMs;
+
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const preferred =
+          voices.find((v) => /fil|tl|tagalog/i.test(v.lang)) ||
+          voices.find((v) => /en-PH|en-US|en/i.test(v.lang)) ||
+          null;
+        if (preferred) {
+          utterance.voice = preferred;
+          utterance.lang = preferred.lang;
+        } else {
+          utterance.lang = 'tl-PH';
+        }
+        utterance.rate = 1.04;
+        utterance.pitch = 1.08;
+        utterance.volume = 0.95;
+
+        window.speechSynthesis.speak(utterance);
+      } catch (err) {
+        // Keep subtitle feedback even if speechSynthesis is blocked
+      }
+    }
+  };
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
+
+  // =========================================================================
+  // 4. FULL-SCREEN HTML5 CANVAS VISUAL ENGINE (MIXED FX ENGINE)
+  // =========================================================================
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const fxState = {
+    time: 0,
+    kamehamehaPower: 0,
+    kamehamehaOriginX: 0.14,
+    kamehamehaOriginY: 0.5,
+    kamehamehaHoverActive: false,
+    kamehamehaHoverX: 0,
+    kamehamehaHoverY: 0,
+    kamehamehaHoverCharge: 0,
+    bladeSlashAlpha: 0,
+    bladeAngle: -0.45,
+    hyperdriveBoost: 0,
+    stormSurge: 0,
+    flash: 0
+  };
+
+  function triggerHoverMixFX(normY = 0.5, boxNum = 1, boxCenterX = null, boxCenterY = null) {
+    fxState.hyperdriveBoost = Math.min(1.0, fxState.hyperdriveBoost + 0.38);
+    fxState.stormSurge = Math.min(1.0, fxState.stormSurge + 0.28);
+    if (boxCenterX !== null && boxCenterY !== null) {
+      fxState.kamehamehaHoverActive = true;
+      fxState.kamehamehaHoverX = boxCenterX;
+      fxState.kamehamehaHoverY = boxCenterY;
+      fxState.kamehamehaHoverCharge = Math.min(1.0, fxState.kamehamehaHoverCharge + 0.55);
+    }
+    soundEngine.playInstantHoverShimmer(boxNum);
+    voiceEngine.speak(`Hovering Aurora Super Saiyan ${boxNum}, Hamewave charging!`, 1400);
+  }
+
+  function triggerFullMixedClickFX(normY = 0.5, normX = 0.14) {
+    fxState.kamehamehaPower = 1.0;
+    fxState.kamehamehaOriginX = Math.max(0.08, Math.min(0.92, normX));
+    fxState.kamehamehaOriginY = Math.max(0.12, Math.min(0.88, normY));
+    fxState.bladeSlashAlpha = 1.0;
+    fxState.bladeAngle = (Math.random() - 0.5) * 1.15;
+    fxState.hyperdriveBoost = 1.0;
+    fxState.stormSurge = 1.0;
+    soundEngine.playMixedClickBurst();
+  }
+
+  const detonations = [];
+  let lastDetonationAt = 0;
+
+  function makeLightningPath(x0, y0, x1, y1) {
+    let pts = [[x0, y0], [x1, y1]];
+    let jitter = Math.hypot(x1 - x0, y1 - y0) * 0.22;
+    for (let pass = 0; pass < 5; pass++) {
+      const next = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [ax, ay] = pts[i];
+        const [bx, by] = pts[i + 1];
+        next.push([ax, ay]);
+        next.push([
+          (ax + bx) / 2 + (Math.random() - 0.5) * jitter,
+          (ay + by) / 2 + (Math.random() - 0.5) * jitter
+        ]);
+      }
+      next.push(pts[pts.length - 1]);
+      pts = next;
+      jitter *= 0.55;
+    }
+    return pts;
+  }
+
+  function triggerDetonation(x, y, power = 1, throttleMs = 0) {
+    const nowMs = performance.now();
+    if (throttleMs > 0 && nowMs - lastDetonationAt < throttleMs) return;
+    lastDetonationAt = nowMs;
+
+    const boltCount = 3 + Math.round(power * 4);
+    const bolts = [];
+    for (let b = 0; b < boltCount; b++) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = (130 + Math.random() * 200) * (0.6 + power * 0.5);
+      bolts.push(makeLightningPath(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, x, y));
+    }
+
+    detonations.push({ x, y, power, age: 0, bolts });
+    if (detonations.length > 12) detonations.shift();
+
+    fxState.flash = Math.min(1, fxState.flash + 0.3 * power);
+    soundEngine.playLightningStrike(power);
+    soundEngine.playShockwaveBoom(power);
+  }
+
+  const snowParticles = Array.from({ length: 110 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: 1.2 + Math.random() * 3.2,
+    vx: -2.2 - Math.random() * 3.5,
+    vy: 2.2 + Math.random() * 4.0,
+    wobble: Math.random() * Math.PI * 2
+  }));
+
+  const acidDrops = Array.from({ length: 75 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    len: 10 + Math.random() * 16,
+    vx: -1.4,
+    vy: 9 + Math.random() * 7
+  }));
+
+  const magmaSparks = Array.from({ length: 55 }, () => ({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    size: 1.5 + Math.random() * 3.5,
+    vx: (Math.random() - 0.5) * 3.2,
+    vy: -1.6 - Math.random() * 3.4,
+    life: Math.random()
+  }));
+
+  const warpStars = Array.from({ length: 85 }, () => {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 20 + Math.random() * 450;
+    return {
+      angle,
+      dist,
+      speed: 2.5 + Math.random() * 5.5
+    };
+  });
+
+  function renderVisualEngine() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    fxState.time += 0.016;
+
+    const slowHue = ((fxState.time / 5) * 360) % 360;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // A. AURORA BOREALIS RIBBONS IN UPPER SKY
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (let band = 0; band < 3; band++) {
+      const grad = ctx.createLinearGradient(0, h * 0.04, w, h * 0.42);
+      const c1 = `hsla(${(slowHue + band * 70) % 360}, 100%, 60%, 0.22)`;
+      const c2 = `hsla(${(slowHue + band * 70 + 95) % 360}, 100%, 55%, 0.18)`;
+      const c3 = `hsla(${(slowHue + band * 70 + 180) % 360}, 100%, 65%, 0.05)`;
+      grad.addColorStop(0, c1);
+      grad.addColorStop(0.5, c2);
+      grad.addColorStop(1, c3);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, h * (0.14 + band * 0.05));
+      for (let x = 0; x <= w; x += 40) {
+        const waveY =
+          h * (0.13 + band * 0.05) +
+          Math.sin(x * 0.005 + fxState.time * (1.2 + band * 0.35) + band) * 38 +
+          Math.cos(x * 0.012 - fxState.time * 0.8) * 16;
+        ctx.lineTo(x, waveY);
+      }
+      ctx.lineTo(w, h * 0.45);
+      ctx.lineTo(0, h * 0.45);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // B. RAINBOW PRISM WAVE ACROSS SCENE
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const rainbowGrad = ctx.createLinearGradient(0, 0, w, h);
+    for (let s = 0; s <= 6; s++) {
+      const hue = (slowHue + s * 55) % 360;
+      rainbowGrad.addColorStop(s / 6, `hsla(${hue}, 100%, 58%, 0.09)`);
+    }
+    ctx.fillStyle = rainbowGrad;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+
+    // C. HYPERDRIVE STARFIELD STREAKS
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const warpMult = 1 + fxState.hyperdriveBoost * 4.5;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < warpStars.length; i++) {
+      const st = warpStars[i];
+      st.dist += st.speed * warpMult;
+      if (st.dist > Math.max(w, h) * 0.75) {
+        st.dist = 12 + Math.random() * 40;
+        st.angle = Math.random() * Math.PI * 2;
+      }
+      const x1 = cx + Math.cos(st.angle) * st.dist;
+      const y1 = cy + Math.sin(st.angle) * st.dist;
+      const tailLen = Math.min(65, st.speed * warpMult * 3.2);
+      const x2 = cx + Math.cos(st.angle) * Math.max(0, st.dist - tailLen);
+      const y2 = cy + Math.sin(st.angle) * Math.max(0, st.dist - tailLen);
+
+      ctx.strokeStyle = `hsla(${(slowHue + i * 11) % 360}, 100%, 72%, 0.55)`;
+      ctx.lineWidth = 1.4 + fxState.hyperdriveBoost * 1.4;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // D. BLIZZARD SNOW STORM
+    const windBoost = 1 + fxState.stormSurge * 1.8;
+    ctx.save();
+    ctx.fillStyle = 'rgba(235, 248, 255, 0.85)';
+    for (let i = 0; i < snowParticles.length; i++) {
+      const p = snowParticles[i];
+      p.wobble += 0.05;
+      p.x += p.vx * windBoost + Math.sin(p.wobble) * 0.8;
+      p.y += p.vy * windBoost;
+
+      if (p.y > h) {
+        p.y = -10;
+        p.x = Math.random() * (w + 140);
+      }
+      if (p.x < -10) {
+        p.x = w + 10;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // E. ACID RAIN DROPLETS & SPLASHES
+    const acidCount = fxState.stormSurge > 0.1 ? acidDrops.length : Math.floor(acidDrops.length * 0.55);
+    ctx.save();
+    ctx.strokeStyle = `hsla(${(95 + slowHue * 0.25) % 360}, 100%, 55%, 0.65)`;
+    ctx.lineWidth = 1.6;
+    for (let i = 0; i < acidCount; i++) {
+      const d = acidDrops[i];
+      d.x += d.vx * windBoost;
+      d.y += d.vy * windBoost;
+
+      if (d.y > h) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(140, 255, 0, 0.7)';
+        ctx.beginPath();
+        ctx.ellipse(d.x, h - 4, 8, 2.5, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        d.y = -20;
+        d.x = Math.random() * (w + 120);
+      }
+      if (d.x < -10) {
+        d.x = w + 10;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(d.x, d.y);
+      ctx.lineTo(d.x + d.vx * 1.4, d.y + d.len);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // F. MAGMA MOLTEN SPARKS
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < magmaSparks.length; i++) {
+      const m = magmaSparks[i];
+      m.x += m.vx + Math.sin(fxState.time * 4 + i) * 0.7;
+      m.y += m.vy * (1 + fxState.stormSurge);
+      m.life -= 0.008;
+
+      if (m.y < -15 || m.life <= 0) {
+        m.x = Math.random() * w;
+        m.y = h + Math.random() * 20;
+        m.life = 0.6 + Math.random() * 0.4;
+      }
+
+      const grad = ctx.createRadialGradient(m.x, m.y, 0.5, m.x, m.y, m.size * 2.6);
+      grad.addColorStop(0, `rgba(255, 240, 120, ${Math.max(0, m.life)})`);
+      grad.addColorStop(0.5, `rgba(255, 85, 0, ${Math.max(0, m.life * 0.8)})`);
+      grad.addColorStop(1, 'rgba(200, 0, 20, 0)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.size * 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // G1. KAMEHAMEHA ('HAMEWAVE') HOVER CHARGING ENERGY SPHERE & RINGS
+    if (fxState.kamehamehaHoverCharge > 0.02) {
+      const chg = fxState.kamehamehaHoverCharge;
+      const hx = fxState.kamehamehaHoverX;
+      const hy = fxState.kamehamehaHoverY;
+      const pulseR = (38 + Math.sin(fxState.time * 32) * 8) * chg;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      const auraGrad = ctx.createRadialGradient(hx, hy, 4, hx, hy, pulseR * 2.1);
+      auraGrad.addColorStop(0, `rgba(255, 255, 255, ${0.95 * chg})`);
+      auraGrad.addColorStop(0.35, `rgba(0, 225, 255, ${0.75 * chg})`);
+      auraGrad.addColorStop(0.7, `rgba(0, 110, 255, ${0.38 * chg})`);
+      auraGrad.addColorStop(1, 'rgba(0, 80, 255, 0)');
+      ctx.fillStyle = auraGrad;
+      ctx.beginPath();
+      ctx.arc(hx, hy, pulseR * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (let arcIdx = 0; arcIdx < 3; arcIdx++) {
+        const startA = fxState.time * (5 + arcIdx * 2) + arcIdx * 2.1;
+        ctx.strokeStyle = `rgba(140, 245, 255, ${0.85 * chg})`;
+        ctx.lineWidth = 2.5 * chg;
+        ctx.beginPath();
+        ctx.arc(hx, hy, pulseR * (0.85 + arcIdx * 0.25), startA, startA + Math.PI * 0.85);
+        ctx.stroke();
+      }
+
+      const miniBeam = ctx.createLinearGradient(0, hy - 14, 0, hy + 14);
+      miniBeam.addColorStop(0, 'rgba(0, 200, 255, 0)');
+      miniBeam.addColorStop(0.5, `rgba(0, 225, 255, ${0.28 * chg})`);
+      miniBeam.addColorStop(1, 'rgba(0, 200, 255, 0)');
+      ctx.fillStyle = miniBeam;
+      ctx.fillRect(0, hy - 14, w, 28);
+
+      ctx.restore();
+
+      if (fxState.kamehamehaHoverActive) {
+        fxState.kamehamehaHoverCharge = Math.min(1.0, fxState.kamehamehaHoverCharge + 0.04);
+      } else {
+        fxState.kamehamehaHoverCharge = Math.max(0, fxState.kamehamehaHoverCharge - 0.045);
+      }
+    }
+
+    // G2. DRAGON BALL KAMEHAMEHA ('HAME HAME WAVE') FULL CLICK ENERGY BEAM
+    if (fxState.kamehamehaPower > 0.02) {
+      const pwr = fxState.kamehamehaPower;
+      const beamX = w * fxState.kamehamehaOriginX;
+      const beamY = h * fxState.kamehamehaOriginY;
+      const beamHalfH = (28 + Math.sin(fxState.time * 36) * 9) * pwr;
+
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+
+      const outerBeam = ctx.createLinearGradient(0, beamY - beamHalfH * 2.5, 0, beamY + beamHalfH * 2.5);
+      outerBeam.addColorStop(0, 'rgba(0, 180, 255, 0)');
+      outerBeam.addColorStop(0.5, `rgba(0, 210, 255, ${0.7 * pwr})`);
+      outerBeam.addColorStop(1, 'rgba(0, 180, 255, 0)');
+      ctx.fillStyle = outerBeam;
+      ctx.fillRect(0, beamY - beamHalfH * 2.5, w, beamHalfH * 5.0);
+
+      ctx.fillStyle = `rgba(220, 252, 255, ${0.92 * pwr})`;
+      ctx.fillRect(0, beamY - beamHalfH * 0.58, w, beamHalfH * 1.16);
+
+      const orbR = (46 + Math.sin(fxState.time * 45) * 11) * pwr;
+      const orbGrad = ctx.createRadialGradient(beamX, beamY, 4, beamX, beamY, orbR * 2.0);
+      orbGrad.addColorStop(0, `rgba(255, 255, 255, ${pwr})`);
+      orbGrad.addColorStop(0.45, `rgba(0, 225, 255, ${0.88 * pwr})`);
+      orbGrad.addColorStop(1, 'rgba(0, 100, 255, 0)');
+      ctx.fillStyle = orbGrad;
+      ctx.beginPath();
+      ctx.arc(beamX, beamY, orbR * 2.0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+      fxState.kamehamehaPower = Math.max(0, fxState.kamehamehaPower - 0.024);
+    }
+
+    // H. BLADE SLASH ARC EFFECT
+    if (fxState.bladeSlashAlpha > 0.02) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.translate(cx, cy);
+      ctx.rotate(fxState.bladeAngle);
+
+      const alpha = fxState.bladeSlashAlpha;
+      const slashGrad = ctx.createLinearGradient(-w * 0.45, 0, w * 0.45, 0);
+      slashGrad.addColorStop(0, 'rgba(0, 255, 255, 0)');
+      slashGrad.addColorStop(0.5, `rgba(255, 255, 255, ${alpha})`);
+      slashGrad.addColorStop(1, 'rgba(255, 0, 212, 0)');
+
+      ctx.strokeStyle = slashGrad;
+      ctx.lineWidth = 10 * alpha;
+      ctx.beginPath();
+      ctx.moveTo(-w * 0.45, -18 * alpha);
+      ctx.quadraticCurveTo(0, 28 * alpha, w * 0.45, -18 * alpha);
+      ctx.stroke();
+      ctx.restore();
+
+      fxState.bladeSlashAlpha = Math.max(0, fxState.bladeSlashAlpha - 0.045);
+    }
+
+    // I. LIGHTNING + SHOCKWAVE DETONATIONS (HOVER & CLICK)
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let k = detonations.length - 1; k >= 0; k--) {
+      const d = detonations[k];
+      d.age += 0.016;
+      if (d.age > 0.95) {
+        detonations.splice(k, 1);
+        continue;
+      }
+      const pw = d.power;
+
+      const flashA = Math.max(0, 1 - d.age / 0.25) * pw;
+      if (flashA > 0.01) {
+        const fr = 90 * pw + 40;
+        const g = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, fr);
+        g.addColorStop(0, `rgba(255, 255, 255, ${0.9 * flashA})`);
+        g.addColorStop(0.4, `rgba(0, 247, 255, ${0.45 * flashA})`);
+        g.addColorStop(1, 'rgba(255, 0, 212, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, fr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let r = 0; r < 3; r++) {
+        const p = (d.age - r * 0.07) / 0.6;
+        if (p <= 0 || p >= 1) continue;
+        const ease = 1 - Math.pow(1 - p, 3);
+        const radius = ease * (180 + 260 * pw);
+        ctx.strokeStyle = `hsla(${(195 + r * 60) % 360}, 100%, 75%, ${(1 - p) * 0.9 * pw})`;
+        ctx.lineWidth = (7 * (1 - p) + 1.5) * pw;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (d.age < 0.4) {
+        const fade = 1 - d.age / 0.4;
+        for (const bolt of d.bolts) {
+          const flick = Math.random() > 0.2 ? 1 : 0.3;
+          const a = fade * flick * pw;
+          ctx.beginPath();
+          bolt.forEach(([px, py], idx) => (idx ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+          ctx.strokeStyle = `rgba(0, 247, 255, ${0.5 * a})`;
+          ctx.lineWidth = 7 * pw;
+          ctx.stroke();
+          ctx.strokeStyle = `rgba(255, 255, 255, ${a})`;
+          ctx.lineWidth = 2 * pw;
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.restore();
+
+    if (fxState.flash > 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = `rgba(200, 245, 255, ${fxState.flash * 0.22})`;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+      fxState.flash = Math.max(0, fxState.flash - 0.06);
+    }
+
+    fxState.hyperdriveBoost = Math.max(0, fxState.hyperdriveBoost - 0.015);
+    fxState.stormSurge = Math.max(0, fxState.stormSurge - 0.012);
+
+    requestAnimationFrame(renderVisualEngine);
+  }
+
+  window.addEventListener('load', () => {
+    renderVisualEngine();
+  });
+
+  // =========================================================================
+  // 5. 59 BOXES FLEXBOX GRID (Aurora Super Saiyan 1 to Aurora Super Saiyan 59 + 3s TIMER AUTO-RESTORE)
+  // =========================================================================
+  const TOTAL_BOXES = 59;
+  const STORAGE_KEY = 'aurora_kamehameha_ghost_links_moveon_1_59_v2';
+
+  let savedLinks = {};
+  let boxTimers = {};
+  let pageFullYellow = {};
+  let rainbowClickedForever = {};
+  let activeBoxIndex = null;
+
+  // Pre-populate all 59 boxes with their default links on initial load
+  for (let i = 0; i < TOTAL_BOXES; i++) {
+    savedLinks[i] = DEFAULT_LINKS[i] || '';
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLinks));
+    } catch (e) {}
+  }
+
+  saveToStorage();
+
+  function getBoxLabel(idx) {
+    const num = idx + 1;
+    return `Aurora Super Saiyan ${num}`;
+  }
+
+  const gridContainer = document.getElementById('grid');
+  const boxElements = [];
+
+  function updateBoxAppearance(el, idx) {
+    const boxNumber = idx + 1;
+    const val = (savedLinks[idx] || '').trim();
+    const timerState = boxTimers[idx] || { sec: 3, hadLink: Boolean(val) };
+    const isRainbowForever = Boolean(rainbowClickedForever[idx]);
+
+    el.classList.remove('has-link', 'timer-active', 'page-full-yellow', 'neon-rainbow-forever');
+
+    if (isRainbowForever) {
+      el.classList.add('neon-rainbow-forever');
+      el.innerHTML = `<span class="box-num">${boxNumber}</span><span style="font-size:7px;">Aurora Super Saiyan ${boxNumber}</span><span style="font-size:8px;">${timerState.sec}s • RAINBOW</span>`;
+    } else if (pageFullYellow[idx]) {
+      el.classList.add('page-full-yellow');
+      el.innerHTML = `<span class="box-num">${boxNumber}</span><span style="font-size:7px;">MAurora Super Saiyan ${boxNumber}</span><span style="font-size:8px;">${timerState.sec}s • YELLOW</span>`;
+    } else if (val) {
+      el.classList.add('has-link');
+      el.innerHTML = `<span class="box-num">${boxNumber}</span><span style="font-size:7px;">Aurora Super Saiyan ${boxNumber}</span><span style="font-size:8px;">${timerState.sec}s • [LINK]</span>`;
+    } else {
+      el.classList.add('timer-active');
+      el.innerHTML = `<span class="box-num">${boxNumber}</span><span style="font-size:7px;">Aurora Super Saiyan ${boxNumber}</span><span style="font-size:11px;">${timerState.sec}s</span>`;
+    }
+  }
+
+  function triggerInstantClickAnim(el) {
+    el.classList.remove('is-clicked');
+    void el.offsetWidth;
+    el.classList.add('is-clicked');
+    setTimeout(() => {
+      el.classList.remove('is-clicked');
+    }, 360);
+  }
+
+  for (let i = 0; i < TOTAL_BOXES; i++) {
+    const b = document.createElement('div');
+    b.className = 'box';
+    boxTimers[i] = { sec: 3, hadLink: Boolean((savedLinks[i] || '').trim()) };
+    pageFullYellow[i] = false;
+    rainbowClickedForever[i] = false;
+    updateBoxAppearance(b, i);
+
+    // Automatic instant Hamewave Charge + Detonation on hover
+    b.addEventListener('mouseenter', () => {
+      b.classList.add('is-hovered');
+      const rect = b.getBoundingClientRect();
+      const cxBox = rect.left + rect.width * 0.5;
+      const cyBox = rect.top + rect.height * 0.5;
+      const normY = cyBox / window.innerHeight;
+      triggerHoverMixFX(normY, i + 1, cxBox, cyBox);
+      triggerDetonation(cxBox, cyBox, 0.65, 150);
+    });
+
+    b.addEventListener('mouseleave', () => {
+      b.classList.remove('is-hovered');
+      fxState.kamehamehaHoverActive = false;
+    });
+
+    // Automatic instant pop + Hamewave Blast + voice + dialog on mousedown/click
+    b.addEventListener('mousedown', () => {
+      triggerInstantClickAnim(b);
+      const rect = b.getBoundingClientRect();
+      const cxBox = rect.left + rect.width * 0.5;
+      const cyBox = rect.top + rect.height * 0.5;
+      triggerFullMixedClickFX(cyBox / window.innerHeight, cxBox / window.innerWidth);
+      triggerDetonation(cxBox, cyBox, 1.4, 0);
+    });
+
+    b.addEventListener('click', () => {
+      triggerInstantClickAnim(b);
+      const rect = b.getBoundingClientRect();
+      const cxBox = rect.left + rect.width * 0.5;
+      const cyBox = rect.top + rect.height * 0.5;
+      triggerFullMixedClickFX(cyBox / window.innerHeight, cxBox / window.innerWidth);
+      openGhostDialog(i);
+
+      const hasSaved = Boolean((savedLinks[i] || '').trim());
+      if (hasSaved) {
+        voiceEngine.speak(`Aurora Super Saiyan ${i + 1}, may naka-save na link. Kamehameha Hamewave activated!`);
+      } else {
+        voiceEngine.speak(`Aurora Super Saiyan ${i + 1}, Hamewave blast! Walang laman na link.`);
+      }
+    });
+
+    gridContainer.appendChild(b);
+    boxElements.push(b);
+  }
+
+  // 3-second per-box timer loop: restores default pre-loaded link after 3s even if Clear or No Link was clicked
+  setInterval(() => {
+    for (let i = 0; i < TOTAL_BOXES; i++) {
+      const currentVal = (savedLinks[i] || '').trim();
+      const hasLinkNow = currentVal.length > 0;
+
+      if (!boxTimers[i]) {
+        boxTimers[i] = { sec: 3, hadLink: hasLinkNow };
+      }
+
+      boxTimers[i].sec -= 1;
+
+      if (boxTimers[i].sec <= 0) {
+        const defaultLink = (DEFAULT_LINKS[i] || '').trim();
+        if (defaultLink && currentVal !== defaultLink) {
+          savedLinks[i] = defaultLink;
+          saveToStorage();
+          boxTimers[i].hadLink = true;
+          if (activeBoxIndex === i && myModal.style.display === 'block') {
+            ghostInput.value = defaultLink;
+            syncDialogButtonState(defaultLink);
+            saveNotice.style.color = '#00ff88';
+            saveNotice.textContent = '✓ Bumalik na ulit ang link pagkatapos ng 3s timer!';
+          }
+        } else if (!defaultLink && (boxTimers[i].hadLink || hasLinkNow)) {
+          delete savedLinks[i];
+          saveToStorage();
+          boxTimers[i].hadLink = false;
+        }
+        boxTimers[i].sec = 3;
+      }
+
+      updateBoxAppearance(boxElements[i], i);
+    }
+  }, 1000);
+
+  // =========================================================================
+  // 6. GHOSTING DIALOG & BROWSE MODAL CONTROLS
+  // =========================================================================
+  const myModal = document.getElementById('myModal');
+  const browseModal = document.getElementById('browseModal');
+  const ghostInput = document.getElementById('ghostLinkInput');
+  const noLinkBtn = document.getElementById('noLinkBtn');
+  const clearLinkBtn = document.getElementById('clearLinkBtn');
+  const badge = document.getElementById('linkStatusBadge');
+  const saveNotice = document.getElementById('saveNotice');
+
+  function syncDialogButtonState(val) {
+    const clean = (val || '').trim();
+    if (clean.length > 0) {
+      badge.className = 'status-badge status-filled';
+      badge.textContent = 'MAY LAMAN NA LINK ✓';
+      noLinkBtn.textContent = 'OPEN SAVED LINK';
+      noLinkBtn.classList.add('active-link');
+    } else {
+      badge.className = 'status-badge status-empty';
+      badge.textContent = 'WALANG LAMAN NA LINK';
+      noLinkBtn.textContent = 'No Link';
+      noLinkBtn.classList.remove('active-link');
+    }
+  }
+
+  function openGhostDialog(idx) {
+    activeBoxIndex = idx;
+    const currentVal = (savedLinks[idx] || '').trim();
+    document.getElementById('boxTitle').textContent = `FLEXBOX ${idx + 1} • ${getBoxLabel(idx)}`;
+    ghostInput.value = currentVal;
+    saveNotice.style.color = currentVal ? '#00ff88' : '#cbd5e1';
+    saveNotice.textContent = currentVal
+      ? '✓ Naka-save ang link (3s timer)'
+      : 'Walang naka-save na link (Babalik ang link after 3s timer)';
+    syncDialogButtonState(currentVal);
+    updateBoxAppearance(boxElements[idx], idx);
+    myModal.style.display = 'block';
+    setTimeout(() => {
+      ghostInput.focus();
+    }, 40);
+  }
+
+  ghostInput.addEventListener('input', function () {
+    if (activeBoxIndex === null) return;
+    const val = this.value.trim();
+    triggerFullMixedClickFX(0.45, 0.5);
+    if (val.length > 0) {
+      savedLinks[activeBoxIndex] = val;
+      boxTimers[activeBoxIndex] = { sec: 3, hadLink: true };
+      saveNotice.style.color = '#00ff88';
+      saveNotice.textContent = '✓ Matic Auto-Saved!';
+    } else {
+      delete savedLinks[activeBoxIndex];
+      boxTimers[activeBoxIndex] = { sec: 3, hadLink: false };
+      saveNotice.style.color = '#ff99bb';
+      saveNotice.textContent = 'Cleared (Babalik ulit ang link after 3s timer)';
+    }
+    saveToStorage();
+    updateBoxAppearance(boxElements[activeBoxIndex], activeBoxIndex);
+    syncDialogButtonState(val);
+  });
+
+  clearLinkBtn.addEventListener('click', function () {
+    triggerFullMixedClickFX(0.5, 0.5);
+    if (activeBoxIndex === null) {
+      voiceEngine.speak('Cleared. Walang laman.');
+      return;
+    }
+    ghostInput.value = '';
+    delete savedLinks[activeBoxIndex];
+    boxTimers[activeBoxIndex] = { sec: 3, hadLink: false };
+    pageFullYellow[activeBoxIndex] = false;
+    saveToStorage();
+    updateBoxAppearance(boxElements[activeBoxIndex], activeBoxIndex);
+    syncDialogButtonState('');
+    saveNotice.style.color = '#ff99bb';
+    saveNotice.textContent = '✓ Na-clear! Babalik ulit ang link after 3s timer.';
+    voiceEngine.speak(`Aurora Super Saiyan ${activeBoxIndex + 1} na-clear na. Babalik ang link pagkatapos ng 3 seconds.`);
+  });
+
+  function closeAllModals() {
+    myModal.style.display = 'none';
+    browseModal.style.display = 'none';
+  }
+
+  document.getElementById('closeMyModalBtn').addEventListener('click', () => {
+    triggerFullMixedClickFX(0.35, 0.5);
+    closeAllModals();
+    voiceEngine.speak('Dialog closed.');
+  });
+
+  document.getElementById('closeBrowseModalBtn').addEventListener('click', () => {
+    triggerFullMixedClickFX(0.35, 0.5);
+    closeAllModals();
+    voiceEngine.speak('Browse dialog closed.');
+  });
+
+  document.getElementById('goMainBtn').addEventListener('click', () => {
+    triggerFullMixedClickFX(0.55, 0.5);
+    closeAllModals();
+    voiceEngine.speak('Going to main grid. Mixed hyperdrive Kamehameha!');
+  });
+
+  noLinkBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    triggerFullMixedClickFX(0.5, 0.5);
+
+    const currentLink =
+      activeBoxIndex !== null
+        ? ((savedLinks[activeBoxIndex] || ghostInput.value || '').trim())
+        : '';
+
+    if (!currentLink) {
+      if (activeBoxIndex !== null) {
+        boxTimers[activeBoxIndex] = { sec: 3, hadLink: false };
+      }
+      voiceEngine.speak('Walang laman na link. Babalik ang link pagkatapos ng 3 seconds.');
+      myModal.style.display = 'none';
+      setTimeout(() => {
+        browseModal.style.display = 'block';
+      }, 180);
+    } else {
+      voiceEngine.speak('May laman na link! Opening link with rainbow neon hyperdrive.');
+      if (activeBoxIndex !== null) {
+        rainbowClickedForever[activeBoxIndex] = true;
+        pageFullYellow[activeBoxIndex] = true;
+        updateBoxAppearance(boxElements[activeBoxIndex], activeBoxIndex);
+      }
+      let formattedUrl = currentLink;
+      if (!/^https?:\/\//i.test(formattedUrl)) {
+        formattedUrl = 'https://' + formattedUrl;
+      }
+      window.open(formattedUrl, '_blank', 'noopener,noreferrer');
+    }
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === myModal) {
+      myModal.style.display = 'none';
+      voiceEngine.speak('Closed ghost dialog.');
+    }
+    if (e.target === browseModal) {
+      closeAllModals();
+      voiceEngine.speak('Closed browse dialog.');
+    }
+  });
+
+  // =========================================================================
+  // 7. NETWORK INDICATOR & STAY ACTIVE
+  // =========================================================================
+  const netIndicator = document.getElementById('netIndicator');
+
+  function updateNetworkStatus() {
+    if (!navigator.onLine) {
+      netIndicator.textContent = 'OFFLINE';
+      netIndicator.style.color = '#ff4d8d';
+      netIndicator.style.borderColor = '#ff4d8d';
+    } else {
+      netIndicator.textContent = 'ONLINE • STAY ACTIVE';
+      netIndicator.style.color = '#00ff88';
+      netIndicator.style.borderColor = '#00ff88';
+    }
+  }
+
+  window.addEventListener('offline', updateNetworkStatus);
+  window.addEventListener('online', updateNetworkStatus);
+  updateNetworkStatus();
+
+  history.pushState(null, document.title, location.href);
+  window.addEventListener('popstate', function () {
+    history.pushState(null, document.title, location.href);
+  });
+})();
+</script>
+</body>
+</html>
